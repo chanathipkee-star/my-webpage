@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ขอโทษนะ</title>
+  
+  <!-- ฟอนต์สวย ๆ จาก Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #ffc0cb; /* สีชมพู */
+      margin: 0;
+      padding: 0;
+      font-family: 'Kanit', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h1 {
+      color: #fff;
+      font-size: 3.5em;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      z-index: 1;
+    }
+
+    .btn {
+      background-color: #ffffff;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2em;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      color: #ff69b4;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      z-index: 1;
+    }
+
+    .btn:hover {
+      background-color: #ffe6ec;
+      transform: scale(1.05);
+    }
+
+    /* หัวใจ */
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 24px;
+      animation: fall linear;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    @media (max-width: 600px) {
+  h1 {
+    font-size: 2em;
+    padding: 0 10px;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    font-size: 1em;
+    width: 80%;
+  }
+
+  .message-box {
+    padding: 20px;
+    max-height: none;
+  }
+
+  .image-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .image-gallery img {
+    width: 40vw;
+    height: 40vw;
+  }
+
+  .image-box h2 {
+    font-size: 1.2em;
+  }
+
+  .lightbox img {
+    max-width: 95%;
+    max-height: 70%;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <h1>ขอโทษนะ 🥺</h1>
+  <a href="2.html" class="btn" onclick="alert('ขอบคุณที่ให้อภัยนะ ❤️')">ขอโทษ</a>
+
+    <script>
+    // สร้างหัวใจตกลงมา
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      heart.innerHTML = '❤️';
+      document.body.appendChild(heart);
+
+      // ลบหัวใจเมื่อหมดอนิเมชัน
+      heart.addEventListener('animationend', () => {
+        heart.remove();
+      });
+    }
+
+    // สร้างหัวใจทุก ๆ 300 มิลลิวินาที
+    setInterval(createHeart, 300);
+  </script> <!-- <<<<<< อย่าลืมปิด -->
+
+  
+
